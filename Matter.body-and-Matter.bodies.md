@@ -34,7 +34,22 @@
 `Matter.Body.setParts(body, [body], [autoHull=true])`
 >设置物体的零件，并且更新质量、惯性和几何中心。每个零件都有它要附着的物体。默认零件的凸面会自动计算并附着到物体上，除非指定了autoHull=false。注意，这个方法会确保body.parts的第一个零件会一直附着在物体上。
 
+`Matter.Body.setPosition(body, position) `
+> 立刻设置物体的位置，其它属性不变
 
+`Matter.Body.setStatic(body, isStatic) `
+>设置物体为静止，包括静止标识和设置质量惯性为无限大
+
+`Matter.Body.setVelocity(body, velocity) `
+>设置物体的速度，其他属性保持不变
+
+`Matter.Body.setVertices(body, vertices)`
+>设置物体的顶点,并且更新物体的各项属性。顶点会自动转换为质量中心点（待）。然后他们会根据body.position自动转换为坐标
+
+>vertices应当符合Matter.Vector矢量 或者Matter.Verticess数组的格式要求。顶点必须是凸面，凹面不支持
+
+`Matter.Body.translate(body, translation)`
+>根据给定的矢量并且基于现在的位置移动物体。速度（待）
 
 
 

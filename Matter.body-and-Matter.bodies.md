@@ -94,8 +94,53 @@
 `body.collisionFilter.mask`
 >
 
-``
->
+`body.density`
+>定义了物体的密度。在body.creat时会自动根据物体的密度尺寸来计算质量，
+
+`Body.friction`
+>定义物体表面的摩擦力，值在0-1之间
+
+`Body.frictionAir`
+>定义空气阻力
+
+`Body.frictionStatic`
+>定义静止摩擦力
+
+`Body.id`
+>在Body.create时通过 Common.nextId产生的一个独一无二的识别码（数字）
+
+`Body.inertia`
+>物体的惯性,会被自动计算。如果修改这个值，必须也修改body.inverseInertia（1 / inertia）（反向惯性）
+
+`Body.inverseInertia`
+>反向惯性
+
+`Body.inverseMass`
+>质量惯性。修改这个值必须也要修改body.mass 属性
+
+`Body.isSensor`
+>用来指示物体是否是一个传感器的标识。传感器会触发碰撞事件,但是不会产生物理性的反应。
+
+`Body.isSleeping`
+>用来指示物体是否是睡眠状态的标识。睡眠状态的物体接近固定物体，除了能被唤醒。如果要设置物体为睡眠状态，你应该按要求使用Sleeping.set而不是只设置标识。
+
+`Body.isStatic`
+>用来指示物体是否是固定物的标识。使用Body.setStatic而不是只设置这个标识。
+
+`Body.label`
+>一个用于帮助用户识别和管理物体的任意字符串
+
+`Body.mass`
+>一个定义物体质量的数字,虽然也许更适合指定物体的密度。如果你修改这个值，也一定要修改body.inverseMass (1 / mass) 属性。
+
+`Body.motion`
+>衡量物体当前动能的数字（speed和angularSpeed的组合）。只读。
+
+`Body.parent`
+>如果物体不属于其他的物体，就是对自己的引用。否则就是对属于的物体的引用。
+
+`Body.parts`
+>组成这个物体的物体们的数组。数组里的第一个物体总是代表当前总的物体个体。所有parts零件里的物体共同组成了当前的总物体。零件允许有空隙相互重叠或者是凹的。零件不应该被加进world，他们组成的总物体才应该被加进去。在设置零件的时候使用Body.setParts 来确保所有的属性能被正确更新。
 
 
 

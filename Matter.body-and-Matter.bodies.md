@@ -51,7 +51,51 @@
 `Matter.Body.translate(body, translation)`
 >根据给定的矢量并且基于现在的位置移动物体。速度（待）
 
+`Matter.Body.update(body, deltaTime, timeScale, correction)`
+> 为指定的物体执行一次模拟帧，包括更新位置和使用Verlet积分法计算角度
 
+##属性 
+`body.angle`
+>指定物体的弧度
+
+`body.angularSpeed`
+>在最后一次body.update后物体的角速度，它只读，且是一个正数。
+
+`body.angularVelocity`
+>在最后一次body.update后物体的角速率，它只读。如果你要修改角速率，你应该应用一个力矩或者改变物体的角度
+
+`body.area`
+>在Body.create创建的时候测量物体凸面的面积（待）
+
+`body.axes`
+>一组独一无二的用来碰撞检测的轴线向量。在Body.creat时会根据凸面自动计算。会被body.update更新。
+
+`body.bounds`
+>边界，定义了物体的aabb算法的计算范围。Body.create时会被自动创建并且会被Body.update不断更新
+
+`body.collisionFilter`
+>用于指定物体的碰撞过滤器属性
+
+>碰撞遵循以下规则
+* 如果两个物体有相同的collisionFilter.group非零值，并且值为正数，它们总会发生碰撞，如果值为复数则永远不会碰撞
+* 如果两个物体有着不同的collisionFilter.group值或者其中一个物体的为0，类/标记规则会应用如下
+>每个物体都属于一个由collisionFilter.category赋予的碰撞类。这个值用作位域（？？？）并且每个类都有唯一的位域，这意味着这个属性值属于[1，2^31]范围内。所以，共有32个不同的冲突类可用。
+
+>每个物体也定义了一个由collisionFilter.mask赋予的碰撞位标记，指定了将要以什么种类发生碰撞。
+
+>使用类/标记规则，物体a物体b如果各自的碰撞位标记里都包含了其它一方的碰撞类，那他们就会碰撞。比如(categoryA & maskB) !== 0 and (categoryB & maskA) !== 0都会发生碰撞
+
+`body.collisionFilter.category`
+>
+
+`body.collisionFilter.group`
+>
+
+`body.collisionFilter.mask`
+>
+
+``
+>
 
 
 

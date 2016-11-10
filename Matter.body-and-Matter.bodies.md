@@ -5,7 +5,7 @@
 > 从给定的空间里给予物体一个力，包括产生的力矩
 
 `Matter.Body.create(options) `
-> 创造一个新的物体模型。options的参数可以重写默认参数的任何值。默认情况下所有的参数都有默认值，其中许多是基于别的参数自动计算的。在顺时针指令里必须指定Vertices顶点（待修改）。看下面的属性章节可以得到options对象的详细信息。
+> 创造一个新的物体模型。options的参数可以重写默认参数的任何值。默认情况下所有的参数都有默认值，其中许多是基于别的参数自动计算的。在顺时针指令里必须指定Vertices坐标（待修改）。看下面的属性章节可以得到options对象的详细信息。
 
 `Matter.Body.nextGroup([isNonColliding=false])`
 > 返回下一组将会碰撞的物体的编号。如果isNonColliding=true，则返回相反的结果
@@ -32,7 +32,7 @@
 >设置质量，密度也会跟着变化
 
 `Matter.Body.setParts(body, [body], [autoHull=true])`
->设置物体的零件，并且更新质量、惯性和几何中心。每个零件都有它要附着的物体。默认零件的凸面会自动计算并附着到物体上，除非指定了autoHull=false。注意，这个方法会确保body.parts的第一个零件会一直附着在物体上。
+>设置物体的零件，并且更新质量、惯性和几何中心。每个零件都有它要附着的物体。默认零件的凸包会自动计算并附着到物体上，除非指定了autoHull=false。注意，这个方法会确保body.parts的第一个零件会一直附着在物体上。
 
 `Matter.Body.setPosition(body, position) `
 > 立刻设置物体的位置，其它属性不变
@@ -44,9 +44,9 @@
 >设置物体的速度，其他属性保持不变
 
 `Matter.Body.setVertices(body, vertices)`
->设置物体的顶点,并且更新物体的各项属性。顶点会自动转换为质量中心点（待）。然后他们会根据body.position自动转换为坐标
+>设置物体的坐标,并且更新物体的各项属性。坐标会自动转换为质量中心点（待）。然后他们会根据body.position自动转换为坐标
 
->vertices应当符合Matter.Vector矢量 或者Matter.Verticess数组的格式要求。顶点必须是凸面，凹面不支持
+>vertices应当符合Matter.Vector矢量 或者Matter.Verticess数组的格式要求。坐标必须是凸包，凹面不支持
 
 `Matter.Body.translate(body, translation)`
 >根据给定的矢量并且基于现在的位置移动物体。速度（待）
@@ -65,10 +65,10 @@
 >在最后一次body.update后物体的角速率，它只读。如果你要修改角速率，你应该应用一个力矩或者改变物体的角度
 
 `body.area`
->在Body.create创建的时候测量物体凸面的面积（待）
+>在Body.create创建的时候测量物体凸包的面积（待）
 
 `body.axes`
->一组独一无二的用来碰撞检测的轴线向量。在Body.creat时会根据凸面自动计算。会被body.update更新。
+>一组独一无二的用来碰撞检测的轴线向量。在Body.creat时会根据凸包自动计算。会被body.update更新。
 
 `body.bounds`
 >边界，定义了物体的aabb算法的计算范围。Body.create时会被自动创建并且会被Body.update不断更新
@@ -142,6 +142,49 @@
 `Body.parts`
 >组成这个物体的物体们的数组。数组里的第一个物体总是代表当前总的物体个体。所有parts零件里的物体共同组成了当前的总物体。零件允许有空隙相互重叠或者是凹的。零件不应该被加进world，他们组成的总物体才应该被加进去。在设置零件的时候使用Body.setParts 来确保所有的属性能被正确更新。
 
+`body.position`
+>一个指定了物体的坐标的矢量
+
+`body.render`
+>一个定义了Matter.Render模块要渲染的当前body渲染属性的对象。相关属性见英文文档
+
+`body.restitution`
+>一个定义了物体回恢复能力（弹性）的数字。值在0-1之间。0意味着没有弹性。注意，碰撞后的反应是基于物体所有的零件，restitution值基于以下公式计算Math.max(bodyA.restitution, bodyB.restitution)
+
+`body.sleepThreshold`
+>定义一个速度的最低门槛，低于这个门槛，物体就会被atter.Sleeping模块设置为睡眠状态（如果睡眠状态在引擎里可用）
+
+`body.slop`
+>定义了多远时物体才能被允许陷入或者旋转进其它物体。避免改变它，除非你确切地知道slop在引擎中的作用。
+
+`body.speed`
+>一个用来衡量在最后一次Body.update后的速率的数字。只读的正数
+
+`body.timeScale`
+> 用于允许物体的时间缩放的数字（就是说可以慢动作快动作）
+
+`body.torque`
+>指定物体转矩的数字。每次body.update后会置0。
+
+`body.type`
+>指定了物体类型
+
+`body.velocity`
+>一个用来衡量在最后一次Body.update后的速度的数字。只读。如果要修改它，应该给物体施加力或者改变物体的方向。
+
+`body.vertices`
+>指定物体凸包的坐标对象组。比如：[{ x: 0, y: 0 }, { x: 25, y: 50 }, { x: 50, y: 0 }]
+
+>在经由Body.create创建时，这些坐标会自动转换为坐标body.position。（待）
+
+##events
+>以下事件会通过<span class="prefix">Matter.</span>Body.create分发到用Matter.Events.on绑定事件的对象。
+
+`Events.on(body, "sleepEnd", callback)`
+>在一个物体结束睡眠时触发
+
+`Events.on(body, "sleepStart", callback)`
+>在一个物体进入睡眠时触发
 
 
 

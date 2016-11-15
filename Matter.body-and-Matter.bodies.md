@@ -1,6 +1,7 @@
 ## Matter.body 
 >物体（刚体）
 ## 方法 Methods
+
 ` Matter.Body.applyForce(body, position, force)`
 > 从给定的空间里给予物体一个力，包括产生的力矩
 

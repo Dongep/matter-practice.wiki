@@ -1,6 +1,6 @@
 # matter-js的简单翻译及使用
 
-## [Body 物体](/Matter.body&&Matter.bodies.md)
+## [Body 物体](../wiki/Matter.body&&Matter.bodies.md)
 ## [Bounds 边界](Matter.Bounds.md)
 ## [Common 共同特性](Matter.Common.md)
 ## [Composite 复合物体](Matter.Composite.md)
